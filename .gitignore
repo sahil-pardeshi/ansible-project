@@ -1,0 +1,13 @@
+# Ansible specific files to ignore
+.ansible/
+*.retry
+
+# Inventory files that contain sensitive/local IP addresses
+hosts
+
+# IDE and editor files
+*.swp
+*~
+
+# Critical security files
+/home/ubuntu/ansiblekey.pem

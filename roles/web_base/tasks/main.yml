@@ -1,0 +1,19 @@
+---
+- name: Ensure required web package is installed
+  ansible.builtin.package:
+    name: "{{ web_package_name }}"
+    state: latest
+
+- name: Copy index.html content and notify handler
+  ansible.builtin.copy:
+    content: "<html><body><h1>Ansible Role is LIVE!</h1></body></html>"
+    dest: /var/www/html/index.nginx-debian.html
+    owner: www-data
+    mode: '0644'
+  notify: restart web service
+
+- name: Ensure the service is running and enabled
+  ansible.builtin.service:
+    name: "{{ web_service_name }}"
+    state: started
+    enabled: yes

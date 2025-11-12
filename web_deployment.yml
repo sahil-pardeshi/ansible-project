@@ -1,0 +1,7 @@
+---
+- name: Deploy Standard Web Service using Role
+  hosts: webservers
+  become: true
+
+  roles:
+    - web_base
